@@ -1,5 +1,9 @@
 # Embedded Driver Skill
 
+[![validate](https://github.com/HFNUWG/embedded-code-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/HFNUWG/embedded-code-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/HFNUWG/embedded-code-skills)](https://github.com/HFNUWG/embedded-code-skills/releases)
+
 A portable Agent Skill for **writing, reviewing, and debugging embedded C/C++ drivers** across bare-metal MCU, RTOS, and Linux kernel targets.
 
 The repository contains one integrated skill, `embedded-driver`. It combines driver architecture, hardware interfaces, interrupt/concurrency safety, DMA ownership, Linux driver lifecycle, and evidence-based review into one workflow.
