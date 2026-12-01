@@ -37,7 +37,7 @@ This skill requires hardware facts and target API evidence before generating pla
 Clone the repository, then copy `skills/embedded-driver/` into the skills directory used by your agent.
 
 ```bash
-git clone <repository-url> embedded-code-skills
+git clone https://github.com/HFNUWG/embedded-code-skills.git
 cd embedded-code-skills
 ```
 
