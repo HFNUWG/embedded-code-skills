@@ -1,0 +1,68 @@
+# File: .github/workflows/ci.yml
+# Purpose: Validate the Agent Skill layout and syntax-check the portable examples
+# on every push and pull request, so contributors see a reproducible green check.
+
+name: validate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skill-structure:
+    name: Skill structure and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependency
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: Validate SKILL.md, references, and examples
+        run: python .github/scripts/validate_skill.py
+
+  compile-examples:
+    name: Compile portable examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Linux kernel and ioctl examples need target kernel headers. They are
+      # intentionally excluded rather than compiled against a host libc.
+      - name: Syntax-check generic C examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for file in skills/embedded-driver/examples/*.c; do
+            case "$file" in
+              *_linux_probe.c|*_ioctl.c)
+                echo "skip (requires kernel headers): $file"
+                continue
+                ;;
+            esac
+            echo "compile: $file"
+            gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only "$file"
+          done
+
+      - name: Syntax-check C++ examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for file in skills/embedded-driver/examples/*.cpp; do
+            echo "compile: $file"
+            g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only "$file"
+          done
